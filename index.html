@@ -6,49 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jeu du Pendu</title>
   <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1><i class="fas fa-gallows"></i> Jeu du Pendu</h1>
-      <p class="subtitle">Devinez le mot lettre par lettre</p>
-    </header>
+    <h1>🎮 Jeu du Pendu</h1>
+    <canvas id="hangman" width="180" height="220"></canvas>
 
-    <div class="game-area">
-      <div class="canvas-container">
-        <canvas id="hangman" width="250" height="300"></canvas>
-      </div>
+    <p id="word"></p>
 
-      <div class="word-display">
-        <p id="word">_ _ _ _ _</p>
-      </div>
+    <p class="info">Tentatives restantes : <span id="tries">6</span></p>
 
-      <div class="game-info">
-        <div class="tries">
-          <i class="fas fa-heart"></i>
-          <span>Tentatives restantes : <span id="tries">6</span></span>
-        </div>
-        <div class="used-letters">
-          <p id="used"><i class="fas fa-keyboard"></i> Lettres utilisées :</p>
-        </div>
-      </div>
-
-      <div class="input-section">
-        <div class="input-group">
-          <input type="text" id="letter" maxlength="1" placeholder="Saisissez une lettre" autocomplete="off">
-          <button onclick="guess()" class="guess-btn">
-            <i class="fas fa-paper-plane"></i> Proposer
-          </button>
-        </div>
-        <button onclick="resetGame()" class="reset-btn">
-          <i class="fas fa-redo"></i> Nouvelle partie
-        </button>
-      </div>
-
-      <div class="message" id="message"></div>
+    <div class="controls">
+      <input type="text" id="letter" maxlength="1" placeholder="A">
+      <button onclick="guess()">OK</button>
+      <button onclick="newGame()">Nouvelle Partie</button>
     </div>
+
+    <p id="used">Lettres utilisées :</p>
+    <p id="message"></p>
   </div>
 
   <script src="script.js"></script>
